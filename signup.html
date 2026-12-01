@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up & Register - Abroad Scholarship | Global Study Portal</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Create your free student account on Abroad Scholarship to unlock 5,400+ fully funded global scholarships, track deadlines, and check eligibility.">
+  <meta name="author" content="Abroad Scholarship">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & Auth Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=4.2">
+  <link rel="stylesheet" href="css/auth.css?v=4.2">
+</head>
+<body class="auth-page">
+
+  <!-- Top Announcement Bar -->
+  <header class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <span class="announcement-badge">Verified 2026 / 2027</span>
+        <span>🌍 Step 1: Create your free student profile to access international grants</span>
+      </div>
+      <div class="announcement-right">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark mode">
+          <span>🌙</span> Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Header -->
+  <nav class="main-header" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" id="brand-logo-link" aria-label="Abroad Scholarship Homepage">
+        <div class="brand-icon-box">
+          <img src="assets/images/logo.svg" alt="Abroad Scholarship Logo" width="44" height="44">
+        </div>
+        <div class="brand-text-wrap">
+          <div class="brand-title">Abroad <span class="brand-highlight">Scholarship</span></div>
+          <div class="brand-sub"><span class="brand-sub-dot"></span>Global Study Portal</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <span style="font-size: 0.85rem; color: var(--text-muted); display: none; @media(min-width: 600px){display:inline;}">Already registered?</span>
+        <a href="login.html" class="btn-nav-signin" id="btn-top-login">
+          <span>👤</span>
+          <span>Sign In</span>
+        </a>
+        <a href="index.html" class="auth-back-link" style="margin-left: 0.5rem;">
+          <span>←</span> Back to Directory
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Auth Section -->
+  <main class="auth-main-wrapper">
+    <div class="auth-grid">
+      
+      <!-- Left Showcase Sidebar -->
+      <aside class="auth-sidebar">
+        <div class="auth-sidebar-content">
+          <div class="sidebar-badge">✨ 100% Free For Students</div>
+          <h1 class="sidebar-heading">Start Your Journey to <span>Fully Funded</span> Education</h1>
+          <p class="sidebar-desc">
+            Register your student account first to save programs, receive early deadline alerts, and unlock personalized scholarship matches.
+          </p>
+
+          <ul class="sidebar-features">
+            <li class="sidebar-feature-item">
+              <span class="feature-icon-bubble">🎓</span>
+              <div>
+                <strong style="color: #ffffff;">5,400+ Verified Scholarships</strong>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Master's, PhD, and Bachelor's programs in 120+ countries.</div>
+              </div>
+            </li>
+            <li class="sidebar-feature-item">
+              <span class="feature-icon-bubble">⚡</span>
+              <div>
+                <strong style="color: #ffffff;">AI Eligibility Matcher</strong>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Find grants matching your GPA, nationality, and IELTS waivers.</div>
+              </div>
+            </li>
+            <li class="sidebar-feature-item">
+              <span class="feature-icon-bubble">📑</span>
+              <div>
+                <strong style="color: #ffffff;">Deadline Tracker & Bookmarks</strong>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Never miss a scholarship closing date with cloud saving.</div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="sidebar-chips-row">
+            <span class="scholarship-chip">🇬🇧 <strong>Chevening</strong> £18,000</span>
+            <span class="scholarship-chip">🇩🇪 <strong>DAAD</strong> €14,400/yr</span>
+            <span class="scholarship-chip">🇺🇸 <strong>Fulbright</strong> $50k+</span>
+            <span class="scholarship-chip">🇨🇦 <strong>Vanier</strong> C$50,000</span>
+          </div>
+        </div>
+
+        <div class="sidebar-testimonial">
+          <div class="testimonial-stars">🌍 Direct Portals</div>
+          <p class="testimonial-text">Register once to save international scholarships, check eligibility criteria, and prepare your required admission documents in one place.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AS</div>
+            <div class="author-info">
+              <span class="author-name">Abroad Scholarship Portal</span>
+              <span class="author-meta">Official Global Funding Directory</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Form Panel -->
+      <section class="auth-form-panel">
+        <div class="auth-panel-top">
+          <div class="auth-nav-tabs">
+            <a href="login.html" class="auth-tab-link">Sign In</a>
+            <a href="signup.html" class="auth-tab-link active">Register</a>
+          </div>
+          <a href="index.html" class="auth-back-link">
+            <span>←</span> Home
+          </a>
+        </div>
+
+        <div class="auth-header">
+          <h2 class="auth-title">Create Free Account</h2>
+          <p class="auth-subtitle">Create your account with email or Google to access your scholarship dashboard.</p>
+        </div>
+
+        <!-- Alert Notification Box -->
+        <div id="signup-alert" class="auth-alert" style="display: none;"></div>
+
+        <!-- Registration Form Container -->
+        <div id="form-content-area">
+          <form id="signup-form" class="auth-form" novalidate>
+            
+            <!-- Full Name -->
+            <div class="auth-field">
+              <label for="fullname" class="auth-label">
+                <span>Full Name</span>
+                <span class="auth-label-hint">As in Passport</span>
+              </label>
+              <div class="auth-input-wrapper">
+                <span class="auth-input-icon">👤</span>
+                <input 
+                  type="text" 
+                  id="fullname" 
+                  name="fullname" 
+                  class="auth-input" 
+                  placeholder="Enter your full name" 
+                  autocomplete="name" 
+                  required
+                >
+              </div>
+              <div class="field-error-msg" id="name-error">Please enter your full name (minimum 2 characters).</div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="auth-field">
+              <label for="email" class="auth-label">
+                <span>Email Address</span>
+                <span class="auth-label-hint">Official student email</span>
+              </label>
+              <div class="auth-input-wrapper">
+                <span class="auth-input-icon">✉️</span>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="auth-input" 
+                  placeholder="name@university.edu" 
+                  autocomplete="email" 
+                  required
+                >
+              </div>
+              <div class="field-error-msg" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Study Preferences (2 Columns) -->
+            <div class="auth-form-row">
+              <div class="auth-field">
+                <label for="target-country" class="auth-label">Target Destination</label>
+                <div class="auth-input-wrapper">
+                  <span class="auth-input-icon">🌍</span>
+                  <select id="target-country" name="targetCountry" class="auth-select">
+                    <option value="United Kingdom">United Kingdom (UK)</option>
+                    <option value="Germany">Germany (Tuition-Free)</option>
+                    <option value="United States">United States (USA)</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Sweden">Sweden</option>
+                    <option value="Netherlands">Netherlands</option>
+                    <option value="Japan">Japan (MEXT)</option>
+                    <option value="Any Country">Any Global Destination</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="auth-field">
+                <label for="target-degree" class="auth-label">Degree Level</label>
+                <div class="auth-input-wrapper">
+                  <span class="auth-input-icon">🎓</span>
+                  <select id="target-degree" name="targetDegree" class="auth-select">
+                    <option value="Master's Degree">Master's Degree (MS/MSc)</option>
+                    <option value="PhD / Doctorate">PhD / Doctorate</option>
+                    <option value="Bachelor's Degree">Bachelor's / Undergraduate</option>
+                    <option value="Postdoctoral Fellowship">Postdoctoral Fellowship</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="auth-field">
+              <label for="password" class="auth-label">
+                <span>Create Password</span>
+                <span class="auth-label-hint">Min. 6 characters</span>
+              </label>
+              <div class="auth-input-wrapper">
+                <span class="auth-input-icon">🔒</span>
+                <input 
+                  type="password" 
+                  id="password" 
+                  name="password" 
+                  class="auth-input" 
+                  placeholder="At least 6 characters" 
+                  autocomplete="new-password" 
+                  required
+                >
+                <button type="button" class="btn-password-toggle" id="btn-toggle-password" aria-label="Toggle password visibility">
+                  👁️
+                </button>
+              </div>
+              <!-- Strength Bar -->
+              <div class="pwd-strength-container" id="pwd-meter-box" style="display: none;">
+                <div class="pwd-strength-track">
+                  <div class="pwd-strength-bar" id="pwd-strength-bar"></div>
+                </div>
+                <div class="pwd-strength-label">
+                  <span>Strength: <strong id="pwd-strength-text">Weak</strong></span>
+                  <span id="pwd-strength-tip">Add letters & numbers</span>
+                </div>
+              </div>
+              <div class="field-error-msg" id="password-error">Password must be at least 6 characters long.</div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="auth-field">
+              <label for="confirm-password" class="auth-label">
+                <span>Confirm Password</span>
+                <span id="confirm-match-status" class="auth-label-hint"></span>
+              </label>
+              <div class="auth-input-wrapper">
+                <span class="auth-input-icon">🔑</span>
+                <input 
+                  type="password" 
+                  id="confirm-password" 
+                  name="confirmPassword" 
+                  class="auth-input" 
+                  placeholder="Repeat your password" 
+                  autocomplete="new-password" 
+                  required
+                >
+              </div>
+              <div class="field-error-msg" id="confirm-error">Passwords do not match.</div>
+            </div>
+
+            <!-- Terms & Consent -->
+            <div class="auth-extra-row">
+              <label class="auth-checkbox-label" for="terms-checkbox">
+                <input type="checkbox" id="terms-checkbox" required>
+                <span>I agree to the <a href="#" class="auth-forgot-link">Terms of Service</a> & <a href="#" class="auth-forgot-link">Privacy Policy</a></span>
+              </label>
+            </div>
+            <div class="field-error-msg" id="terms-error">You must accept the terms to create an account.</div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-auth-submit" id="btn-submit-signup">
+              <span>Register Account</span>
+              <span>→</span>
+            </button>
+
+            <!-- Divider -->
+            <div class="auth-divider">
+              <span>Or continue with</span>
+            </div>
+
+            <!-- Continue with Google Button -->
+            <button type="button" class="btn-google-auth" id="btn-google-signup">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+          </form>
+
+          <div class="auth-panel-footer">
+            Already have an account? <a href="login.html">Sign In here</a>
+          </div>
+        </div>
+
+        <!-- Success Celebration Screen (shown upon successful registration) -->
+        <div id="signup-success-view" class="auth-success-screen" style="display: none;">
+          <div class="success-check-circle">✓</div>
+          <div>
+            <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Account Registered!</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; max-width: 400px; margin: 0 auto;">
+              Your account has been created successfully. Redirecting you to sign in.
+            </p>
+          </div>
+          
+          <div class="auth-alert auth-alert-success" style="width: 100%; text-align: left;">
+            <span class="auth-alert-icon">🚀</span>
+            <div>
+              <strong>Redirecting to Login Page...</strong>
+              <div style="font-size: 0.8rem; margin-top: 0.2rem;">Entering login credentials in <span id="countdown-timer">2</span> seconds...</div>
+            </div>
+          </div>
+
+          <a href="login.html" class="btn-auth-submit" id="btn-goto-login" style="text-decoration: none;">
+            <span>Go to Login Immediately →</span>
+          </a>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script>
+    // Registration Controller Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('signup-form');
+      const fullnameInput = document.getElementById('fullname');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmInput = document.getElementById('confirm-password');
+      const termsCheckbox = document.getElementById('terms-checkbox');
+      const countrySelect = document.getElementById('target-country');
+      const degreeSelect = document.getElementById('target-degree');
+      
+      const pwdMeterBox = document.getElementById('pwd-meter-box');
+      const pwdStrengthBar = document.getElementById('pwd-strength-bar');
+      const pwdStrengthText = document.getElementById('pwd-strength-text');
+      const confirmMatchStatus = document.getElementById('confirm-match-status');
+      
+      const btnTogglePwd = document.getElementById('btn-toggle-password');
+      const btnGoogleSignup = document.getElementById('btn-google-signup');
+      const alertBox = document.getElementById('signup-alert');
+      
+      const formArea = document.getElementById('form-content-area');
+      const successView = document.getElementById('signup-success-view');
+
+      // Check if user is already logged in or OAuth returned a notice
+      const signupParams = new URLSearchParams(window.location.search);
+      const oauthError = signupParams.get('oauth_error');
+      if (oauthError) {
+        showAlert('danger', 'Google Sign-Up Notice', oauthError);
+      }
+
+      const currentUser = AbroadAuth.getCurrentUser();
+      if (currentUser) {
+        showAlert('info', 'ℹ️ You are already signed in', 
+          `Currently logged in as <strong>${currentUser.fullName}</strong> (${currentUser.email}). <a href="dashboard.html" style="font-weight:700; text-decoration:underline; color:var(--color-royal-blue);">Go to Student Dashboard</a> or <a href="#" id="alert-logout-link" style="color:red; font-weight:700; text-decoration:underline;">Log Out</a>`);
+        const logoutLink = document.getElementById('alert-logout-link');
+        if (logoutLink) {
+          logoutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            AbroadAuth.logout();
+            window.location.reload();
+          });
+        }
+      }
+
+      // Toggle Password Visibility
+      if (btnTogglePwd) {
+        btnTogglePwd.addEventListener('click', () => {
+          const isPwd = passwordInput.type === 'password';
+          passwordInput.type = isPwd ? 'text' : 'password';
+          btnTogglePwd.innerHTML = isPwd ? '🙈' : '👁️';
+        });
+      }
+
+      // Password Strength Live Indicator
+      passwordInput.addEventListener('input', () => {
+        const val = passwordInput.value;
+        if (!val) {
+          pwdMeterBox.style.display = 'none';
+          return;
+        }
+        pwdMeterBox.style.display = 'flex';
+        const res = AbroadAuth.checkPasswordStrength(val);
+        
+        pwdStrengthBar.className = 'pwd-strength-bar ' + res.className;
+        pwdStrengthText.textContent = res.text;
+
+        checkPasswordMatch();
+      });
+
+      // Confirm Password Match Indicator
+      confirmInput.addEventListener('input', checkPasswordMatch);
+
+      function checkPasswordMatch() {
+        const pwd = passwordInput.value;
+        const confirmVal = confirmInput.value;
+        if (!confirmVal) {
+          confirmMatchStatus.textContent = '';
+          confirmInput.classList.remove('is-valid', 'has-error');
+          return;
+        }
+
+        if (pwd === confirmVal) {
+          confirmMatchStatus.innerHTML = '<span style="color: #10b981; font-weight:700;">✓ Passwords match</span>';
+          confirmInput.classList.add('is-valid');
+          confirmInput.classList.remove('has-error');
+          document.getElementById('confirm-error').classList.remove('visible');
+        } else {
+          confirmMatchStatus.innerHTML = '<span style="color: #ef4444; font-weight:700;">✕ Does not match</span>';
+          confirmInput.classList.add('has-error');
+          confirmInput.classList.remove('is-valid');
+        }
+      }
+
+      // Helper to show inline alerts
+      function showAlert(type, title, message) {
+        alertBox.className = `auth-alert auth-alert-${type}`;
+        alertBox.innerHTML = `
+          <span class="auth-alert-icon">${type === 'success' ? '✓' : type === 'danger' ? '⚠️' : 'ℹ️'}</span>
+          <div>
+            <strong>${title}</strong>
+            <div>${message}</div>
+          </div>
+        `;
+        alertBox.style.display = 'flex';
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideAlert() {
+        alertBox.style.display = 'none';
+      }
+
+      // Continue with Google Button
+      if (btnGoogleSignup) {
+        btnGoogleSignup.addEventListener('click', async () => {
+          hideAlert();
+          const res = await AbroadAuth.continueWithGoogle('signup');
+          if (res && !res.configured) {
+            showAlert('info', 'Google Sign-In Setup Required', `${res.message}${res.redirectUri ? `<br><small>Callback URI: <code>${res.redirectUri}</code></small>` : ''}`);
+          }
+        });
+      }
+
+      // Form Submit Handler
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert();
+
+        let isValid = true;
+
+        // Reset field errors
+        document.querySelectorAll('.field-error-msg').forEach(el => el.classList.remove('visible'));
+        document.querySelectorAll('.auth-input').forEach(el => el.classList.remove('has-error'));
+
+        // Validate Name
+        if (!fullnameInput.value.trim() || fullnameInput.value.trim().length < 2) {
+          document.getElementById('name-error').classList.add('visible');
+          fullnameInput.classList.add('has-error');
+          isValid = false;
+        }
+
+        // Validate Email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+          document.getElementById('email-error').classList.add('visible');
+          emailInput.classList.add('has-error');
+          isValid = false;
+        }
+
+        // Validate Password
+        if (!passwordInput.value || passwordInput.value.length < 6) {
+          document.getElementById('password-error').classList.add('visible');
+          passwordInput.classList.add('has-error');
+          isValid = false;
+        }
+
+        // Validate Confirm Password
+        if (passwordInput.value !== confirmInput.value) {
+          document.getElementById('confirm-error').classList.add('visible');
+          confirmInput.classList.add('has-error');
+          isValid = false;
+        }
+
+        // Validate Terms
+        if (!termsCheckbox.checked) {
+          document.getElementById('terms-error').classList.add('visible');
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // Call AbroadAuth.registerAsync (SQLite database with offline fallback)
+        const result = await AbroadAuth.registerAsync({
+          fullName: fullnameInput.value,
+          email: emailInput.value,
+          password: passwordInput.value,
+          targetCountry: countrySelect.value,
+          targetDegree: degreeSelect.value
+        });
+
+        if (!result.success) {
+          if (result.isExistingUser) {
+            showAlert('danger', 'Account Already Exists', 
+              `An account with email <strong>${emailInput.value}</strong> already exists. <a href="login.html?email=${encodeURIComponent(emailInput.value)}" style="font-weight:700; text-decoration:underline;">Click here to Log In</a> instead.`);
+          } else {
+            showAlert('danger', 'Registration Error', result.message);
+          }
+          return;
+        }
+
+        // Success: Show celebratory view and redirect to login
+        AbroadAuth.showToast('🎉 Account registered successfully!', 'success');
+        formArea.style.display = 'none';
+        successView.style.display = 'flex';
+
+        let count = 2;
+        const countdownEl = document.getElementById('countdown-timer');
+        const interval = setInterval(() => {
+          count--;
+          if (countdownEl) countdownEl.textContent = count;
+          if (count <= 0) {
+            clearInterval(interval);
+            window.location.href = `login.html?registered=true&email=${encodeURIComponent(emailInput.value)}`;
+          }
+        }, 1000);
+
+        // Immediate click override
+        document.getElementById('btn-goto-login').addEventListener('click', (ev) => {
+          ev.preventDefault();
+          clearInterval(interval);
+          window.location.href = `login.html?registered=true&email=${encodeURIComponent(emailInput.value)}`;
+        });
+
+      });
+    });
+  </script>
+</body>
+</html>

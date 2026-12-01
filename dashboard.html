@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Dashboard - Abroad Scholarship</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Manage your saved study abroad scholarships, track application deadlines, and monitor document readiness on your Abroad Scholarship portal dashboard.">
+  <meta name="author" content="Abroad Scholarship">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & Auth Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=4.2">
+  <link rel="stylesheet" href="css/auth.css?v=4.2">
+
+  <style>
+    /* ==========================================================================
+       User Dashboard Styles (Strictly Following User Design Specifications)
+       - Main background: #F3F8FF
+       - Sidebar: #071A35
+       - Active sidebar item: #0866E8
+       - Dashboard cards: White
+       - Progress indicators: Sky Blue #29B6F6
+       - Completed tasks: Green #10B981
+       ========================================================================== */
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      background: #F3F8FF; /* Main background: #F3F8FF */
+    }
+
+    /* --------------------------------------------------------------------------
+       Sidebar: #071A35
+       -------------------------------------------------------------------------- */
+    .dashboard-sidebar {
+      background: #071A35; /* Sidebar: #071A35 */
+      color: #B8C7DC;
+      display: flex;
+      flex-direction: column;
+      padding: 1.75rem 1.25rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+    }
+
+    .sidebar-brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0866E8; /* Blue */
+      line-height: 1.2;
+    }
+
+    .sidebar-brand-title span {
+      color: #29B6F6; /* Sky Blue */
+    }
+
+    /* Student Profile Header in Sidebar */
+    .sidebar-user-card {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .sidebar-user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0866E8 0%, #29B6F6 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(8, 102, 232, 0.35);
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-info {
+      overflow: hidden;
+    }
+
+    .sidebar-user-name {
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-degree {
+      font-size: 0.75rem;
+      color: #29B6F6; /* Sky Blue */
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Sidebar Navigation Menu */
+    .sidebar-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: #B8C7DC;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .sidebar-nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    /* Active sidebar item: #0866E8 */
+    .sidebar-nav-item.active {
+      background: #0866E8 !important; /* Active sidebar item: #0866E8 */
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(8, 102, 232, 0.4);
+    }
+
+    .sidebar-nav-badge {
+      margin-left: auto;
+      background: #29B6F6; /* Sky Blue */
+      color: #071A35;
+      font-size: 0.725rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+    }
+
+    .sidebar-nav-item.active .sidebar-nav-badge {
+      background: #ffffff;
+      color: #0866E8;
+    }
+
+    .sidebar-footer {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .btn-sidebar-logout {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-sidebar-logout:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       Main Content Area (Main background: #F3F8FF)
+       -------------------------------------------------------------------------- */
+    .dashboard-main {
+      padding: 2rem 2.5rem 4rem;
+      overflow-y: auto;
+    }
+
+    /* Top Navigation Header */
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .dash-welcome-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #071A35; /* Dark Navy */
+      letter-spacing: -0.02em;
+    }
+
+    .dash-welcome-sub {
+      color: #5A6E85;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    .dash-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-dash-primary {
+      background: #0866E8; /* Royal Blue */
+      color: #ffffff;
+      padding: 0.65rem 1.35rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(8, 102, 232, 0.35);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-dash-primary:hover {
+      background: #0652BA;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(8, 102, 232, 0.45);
+      color: #ffffff;
+    }
+
+    .btn-dash-outline {
+      background: #ffffff;
+      color: #0866E8;
+      border: 1.5px solid #0866E8;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-dash-outline:hover {
+      background: #F3F8FF;
+      border-color: #0652BA;
+      color: #0652BA;
+    }
+
+    /* --------------------------------------------------------------------------
+       Dashboard Metric Cards: White
+       -------------------------------------------------------------------------- */
+    .dash-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .dash-metric-card {
+      background: #ffffff; /* Dashboard cards: White */
+      border-radius: 18px;
+      border: 1.5px solid #D8E8FC;
+      padding: 1.5rem;
+      box-shadow: 0 4px 18px rgba(7, 26, 53, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .dash-metric-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(8, 102, 232, 0.12);
+      border-color: #0866E8;
+    }
+
+    .metric-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .metric-icon-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(8, 102, 232, 0.1);
+      color: #0866E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .metric-badge-status {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* Completed tasks: Green */
+    .metric-badge-green {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+
+    .metric-badge-blue {
+      background: rgba(41, 182, 246, 0.15);
+      color: #0288D1;
+      border: 1px solid rgba(41, 182, 246, 0.35);
+    }
+
+    .metric-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #071A35; /* Dark Navy */
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #5A6E85;
+    }
+
+    /* Progress indicators: Sky Blue */
+    .metric-progress-wrap {
+      margin-top: 0.85rem;
+    }
+
+    .metric-progress-track {
+      height: 7px;
+      background: #F3F8FF;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid #D8E8FC;
+    }
+
+    .metric-progress-fill {
+      height: 100%;
+      background: #29B6F6; /* Progress indicators: Sky Blue */
+      border-radius: var(--radius-full);
+      transition: width 0.6s ease;
+    }
+
+    /* --------------------------------------------------------------------------
+       Main Content Grid Rows (Cards: White)
+       -------------------------------------------------------------------------- */
+    .dash-sections-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .dash-panel-card {
+      background: #ffffff; /* Dashboard cards: White */
+      border-radius: 20px;
+      border: 1.5px solid #D8E8FC;
+      padding: 1.75rem;
+      box-shadow: 0 4px 18px rgba(7, 26, 53, 0.04);
+    }
+
+    .dash-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .dash-panel-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #071A35;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Application Tracker Items */
+    .app-track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .app-track-item {
+      border: 1.5px solid #D8E8FC;
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: all var(--transition-fast);
+    }
+
+    .app-track-item:hover {
+      border-color: #0866E8;
+      box-shadow: 0 8px 20px rgba(8, 102, 232, 0.08);
+    }
+
+    .app-track-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .app-prog-flag {
+      font-size: 1.5rem;
+    }
+
+    .app-prog-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #071A35;
+    }
+
+    .app-prog-host {
+      font-size: 0.8rem;
+      color: #5A6E85;
+      font-weight: 600;
+    }
+
+    /* Completed tasks: Green, Progress indicators: Sky Blue */
+    .app-status-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .status-completed {
+      background: #ECFDF5;
+      color: #059669; /* Completed tasks: Green */
+      border: 1px solid #A7F3D0;
+    }
+
+    .status-in-progress {
+      background: rgba(41, 182, 246, 0.15);
+      color: #0288D1; /* Sky Blue */
+      border: 1px solid rgba(41, 182, 246, 0.35);
+    }
+
+    .status-review {
+      background: #FFFBEB;
+      color: #D97706; /* Golden Yellow */
+      border: 1px solid #FCD34D;
+    }
+
+    .app-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .app-progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #F3F8FF;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid #D8E8FC;
+    }
+
+    .app-progress-fill {
+      height: 100%;
+      background: #29B6F6; /* Progress indicators: Sky Blue */
+      border-radius: var(--radius-full);
+    }
+
+    .app-progress-pct {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #071A35;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    /* Checklist in Dashboard */
+    .dash-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .dash-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: #F3F8FF; /* Light blue item bg */
+      border: 1px solid #D8E8FC;
+      transition: all var(--transition-fast);
+    }
+
+    .dash-check-item.done {
+      background: #ECFDF5; /* Completed: Green bg */
+      border-color: #A7F3D0;
+    }
+
+    .dash-check-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .dash-check-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .dash-check-item.done .dash-check-indicator {
+      background: #10B981; /* Completed tasks: Green */
+      color: #ffffff;
+    }
+
+    .dash-check-item:not(.done) .dash-check-indicator {
+      background: #ffffff;
+      border: 2px solid #29B6F6; /* Progress indicators: Sky Blue */
+      color: #29B6F6;
+    }
+
+    .dash-check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #071A35;
+    }
+
+    .dash-check-tag {
+      font-size: 0.725rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* Saved Scholarships Quick Container */
+    .saved-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .saved-quick-card {
+      background: #ffffff; /* Dashboard cards: White */
+      border: 1.5px solid #D8E8FC;
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 4px 14px rgba(7, 26, 53, 0.04);
+      transition: all var(--transition-fast);
+    }
+
+    .saved-quick-card:hover {
+      border-color: #0866E8;
+      box-shadow: 0 10px 24px rgba(8, 102, 232, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .saved-quick-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .saved-quick-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #071A35;
+    }
+
+    .saved-quick-badges {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .saved-quick-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    @media (max-width: 1080px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+      .dashboard-sidebar {
+        height: auto;
+        position: relative;
+      }
+      .dash-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dash-sections-grid {
+        grid-template-columns: 1fr;
+      }
+      .saved-quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dashboard-main {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .dash-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+    
+    <!-- --------------------------------------------------------------------------
+         Sidebar: #071A35
+         -------------------------------------------------------------------------- -->
+    <aside class="dashboard-sidebar">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="sidebar-brand" aria-label="Abroad Scholarship Home">
+        <div class="brand-icon-box" style="width: 38px; height: 38px;">
+          <img src="assets/images/logo.svg" alt="Logo" width="38" height="38">
+        </div>
+        <div class="sidebar-brand-title">
+          Abroad <span>Scholarship</span>
+        </div>
+      </a>
+
+      <!-- Current Student Profile -->
+      <div class="sidebar-user-card">
+        <div class="sidebar-user-avatar" id="dash-user-avatar">--</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="dash-user-name">Student Account</div>
+          <div class="sidebar-user-degree" id="dash-user-meta">Sign in to sync profile</div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="sidebar-nav-list">
+        <li>
+          <!-- Active sidebar item: #0866E8 -->
+          <a href="#overview" class="sidebar-nav-item active">
+            <span>📊</span>
+            <span>Portal Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#saved-grants" class="sidebar-nav-item">
+            <span>📑</span>
+            <span>Saved Scholarships</span>
+            <span class="sidebar-nav-badge" id="dash-saved-badge">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="#application-tracker" class="sidebar-nav-item">
+            <span>🚀</span>
+            <span>Application Tracker</span>
+          </a>
+        </li>
+        <li>
+          <a href="#document-suite" class="sidebar-nav-item">
+            <span>📋</span>
+            <span>Document Readiness</span>
+            <span class="sidebar-nav-badge" id="sidebar-checklist-badge" style="background:#10B981; color:#ffffff;">0%</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#scholarships-directory" class="sidebar-nav-item">
+            <span>🔍</span>
+            <span>Explore Scholarships</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#destinations" class="sidebar-nav-item">
+            <span>🌍</span>
+            <span>Destinations Guide</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#comparison-matrix" class="sidebar-nav-item">
+            <span>⚖️</span>
+            <span>Compare Top Grants</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-nav-item" style="color:#ffffff;">
+          <span>←</span> Back to Public Portal
+        </a>
+        <button type="button" class="btn-sidebar-logout" id="dash-btn-logout">
+          <span>🚪</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- --------------------------------------------------------------------------
+         Main Canvas: #F3F8FF
+         -------------------------------------------------------------------------- -->
+    <main class="dashboard-main" id="overview">
+      
+      <!-- Topbar Header -->
+      <header class="dash-topbar">
+        <div>
+          <h1 class="dash-welcome-title">Welcome back, <span id="dash-greeting-name">Scholar</span>! 👋</h1>
+          <p class="dash-welcome-sub">Track your live scholarship applications, closing dates, and international document readiness.</p>
+        </div>
+
+        <div class="dash-top-actions">
+          <a href="index.html#scholarships-directory" class="btn-dash-primary">
+            <span>🔍</span> Explore Grants
+          </a>
+          <a href="index.html#matcher" class="btn-dash-outline">
+            <span>⚡</span> Eligibility Check
+          </a>
+        </div>
+      </header>
+
+      <!-- 4 Top Metric Cards (Cards: White, Progress indicators: Sky Blue, Completed tasks: Green) -->
+      <section class="dash-metrics-grid">
+        
+        <!-- Metric 1: Saved Scholarships -->
+        <div class="dash-metric-card">
+          <div class="metric-card-top">
+            <div class="metric-icon-bubble">📑</div>
+            <span class="metric-badge-status metric-badge-blue">DB Synced</span>
+          </div>
+          <div class="metric-number" id="dash-stat-saved">0</div>
+          <div class="metric-label">Bookmarked Scholarships</div>
+          <div class="metric-progress-wrap">
+            <div class="metric-progress-track">
+              <div class="metric-progress-fill" id="dash-saved-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 2: Application Tracker Progress -->
+        <div class="dash-metric-card">
+          <div class="metric-card-top">
+            <div class="metric-icon-bubble">🚀</div>
+            <span class="metric-badge-status metric-badge-blue" id="dash-progress-badge">Active</span>
+          </div>
+          <div class="metric-number" id="dash-progress-pct">0%</div>
+          <div class="metric-label">Average Application Progress</div>
+          <div class="metric-progress-wrap">
+            <div class="metric-progress-track">
+              <div class="metric-progress-fill" id="dash-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 3: Document Readiness Checklist -->
+        <div class="dash-metric-card">
+          <div class="metric-card-top">
+            <div class="metric-icon-bubble">📋</div>
+            <span class="metric-badge-status metric-badge-green" id="dash-checklist-badge">0/7 Complete</span>
+          </div>
+          <div class="metric-number" id="dash-checklist-pct">0%</div>
+          <div class="metric-label">Admission Document Readiness</div>
+          <div class="metric-progress-wrap">
+            <div class="metric-progress-track">
+              <div class="metric-progress-fill" id="dash-checklist-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 4: Verified Match -->
+        <div class="dash-metric-card">
+          <div class="metric-card-top">
+            <div class="metric-icon-bubble">🎯</div>
+            <span class="metric-badge-status metric-badge-green">Live Catalog</span>
+          </div>
+          <div class="metric-number" id="dash-stat-catalog">39</div>
+          <div class="metric-label">Verified Global Scholarships</div>
+          <div class="metric-progress-wrap">
+            <div class="metric-progress-track">
+              <div class="metric-progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Main Two Column Grid: Application Tracker & Document Checklist -->
+      <div class="dash-sections-grid">
+        
+        <!-- Column 1: Application Tracker (White card, Sky Blue progress, Green completed) -->
+        <section class="dash-panel-card" id="application-tracker">
+          <div class="dash-panel-header">
+            <h2 class="dash-panel-title">
+              <span>🚀</span> Active Application Milestones
+            </h2>
+            <span style="font-size: 0.8rem; color: #5A6E85; font-weight: 600;">2026/2027 Academic Intake</span>
+          </div>
+
+          <div class="app-track-list" id="dash-milestones-list">
+            <div style="text-align: center; padding: 1.5rem; color: #5A6E85; font-weight: 600;">
+              Loading application milestones...
+            </div>
+          </div>
+        </section>
+
+        <!-- Column 2: Document Readiness Checklist -->
+        <section class="dash-panel-card" id="document-suite">
+          <div class="dash-panel-header">
+            <h2 class="dash-panel-title">
+              <span>📋</span> Document Readiness
+            </h2>
+            <!-- Completed tasks: Green -->
+            <span class="metric-badge-status metric-badge-green" id="dash-checklist-verified-pill">0 Verified</span>
+          </div>
+
+          <div class="dash-checklist" id="dash-checklist-container">
+            <div style="text-align: center; padding: 1.5rem; color: #5A6E85; font-weight: 600;">
+              Loading your document checklist...
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Saved Scholarships Section -->
+      <section class="dash-panel-card" id="saved-grants">
+        <div class="dash-panel-header">
+          <h2 class="dash-panel-title">
+            <span>📑</span> Saved Scholarships & Direct Official Portals
+          </h2>
+          <a href="index.html#scholarships-directory" class="btn-dash-primary" style="padding: 0.45rem 1rem; font-size: 0.8rem;">
+            + Add More Grants
+          </a>
+        </div>
+
+        <div class="saved-quick-grid" id="dash-saved-cards-container">
+          <div style="grid-column: 1 / -1; text-align: center; padding: 1.5rem; color: #5A6E85; font-weight: 600;">
+            Loading your saved scholarships...
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      function applyUserHeader(user) {
+        if (!user) return;
+        document.getElementById('dash-user-name').textContent = user.fullName;
+        document.getElementById('dash-greeting-name').textContent = user.fullName.split(' ')[0];
+        document.getElementById('dash-user-avatar').textContent = AbroadAuth.getInitials(user.fullName);
+        if (user.targetDegree) {
+          document.getElementById('dash-user-meta').textContent = `${user.targetDegree} • ${user.targetCountry || 'International'}`;
+        }
+      }
+
+      let currentChecklistPct = 0;
+
+      function renderMilestones(savedList, pct) {
+        const container = document.getElementById('dash-milestones-list');
+        if (!container) return;
+        if (!Array.isArray(savedList) || savedList.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 2rem 1rem; background: #F3F8FF; border-radius: 14px; border: 1px dashed #93C5FD;">
+              <p style="font-weight: 700; color: #071A35; margin-bottom: 0.45rem;">No active scholarship milestones yet</p>
+              <p style="font-size: 0.85rem; color: #5A6E85; margin-bottom: 1rem;">Bookmark scholarships in the directory to track deadlines and readiness here.</p>
+              <a href="index.html#scholarships-directory" class="btn-dash-primary" style="display: inline-flex;">Browse Scholarships →</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = savedList.slice(0, 4).map(item => `
+          <div class="app-track-item">
+            <div class="app-track-top">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="app-prog-flag">${item.flagEmoji || '🎓'}</span>
+                <div>
+                  <div class="app-prog-title">${item.title}</div>
+                  <div class="app-prog-host">${item.officialMinistry || item.host} • ${item.fundingType || 'Fully Funded'}</div>
+                </div>
+              </div>
+              <span class="app-status-badge ${pct >= 100 ? 'status-completed' : 'status-in-progress'}">
+                ${pct >= 100 ? '✓ Ready' : `Readiness (${pct}%)`}
+              </span>
+            </div>
+            <div class="app-progress-row">
+              <div class="app-progress-bar">
+                <div class="app-progress-fill" style="width: ${pct}%;"></div>
+              </div>
+              <span class="app-progress-pct">${pct}%</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #5A6E85;">
+              <span>⏰ Deadline: ${item.deadline || 'TBA'}</span>
+              <a href="${item.officialUrl || 'index.html#scholarships-directory'}" target="_blank" rel="noopener noreferrer" style="color: #0866E8; font-weight: 700;">Official Portal ↗</a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderChecklist(items, savedRef = []) {
+        const container = document.getElementById('dash-checklist-container');
+        if (!container || !Array.isArray(items) || items.length === 0) return;
+
+        const updateSummary = () => {
+          const total = items.length;
+          const doneCount = items.filter(i => i.completed).length;
+          const pct = Math.round((doneCount / total) * 100);
+          currentChecklistPct = pct;
+          const pctEl = document.getElementById('dash-checklist-pct');
+          const barEl = document.getElementById('dash-checklist-bar');
+          const badgeEl = document.getElementById('dash-checklist-badge');
+          const sideBadge = document.getElementById('sidebar-checklist-badge');
+          const verifiedPill = document.getElementById('dash-checklist-verified-pill');
+
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (barEl) barEl.style.width = `${pct}%`;
+          if (badgeEl) badgeEl.textContent = `${doneCount}/${total} Complete`;
+          if (sideBadge) sideBadge.textContent = `${pct}%`;
+          if (verifiedPill) verifiedPill.textContent = `${doneCount} Verified`;
+
+          const progPct = document.getElementById('dash-progress-pct');
+          const progBar = document.getElementById('dash-progress-bar');
+          if (progPct) progPct.textContent = `${pct}%`;
+          if (progBar) progBar.style.width = `${pct}%`;
+
+          renderMilestones(savedRef, pct);
+        };
+
+        container.innerHTML = items.map(item => `
+          <div class="dash-check-item ${item.completed ? 'done' : ''}" data-key="${item.key}" style="cursor: pointer;">
+            <div class="dash-check-left">
+              <span class="dash-check-indicator">${item.completed ? '✓' : '⏳'}</span>
+              <div>
+                <div class="dash-check-title">${item.title}</div>
+                <div style="font-size: 0.75rem; color: #5A6E85;">${item.subtitle}</div>
+              </div>
+            </div>
+            <span class="dash-check-tag ${item.completed ? 'status-completed' : 'status-in-progress'}">
+              ${item.completed ? 'Completed' : 'Pending'}
+            </span>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.dash-check-item').forEach(el => {
+          el.addEventListener('click', async () => {
+            const key = el.dataset.key;
+            const target = items.find(i => i.key === key);
+            if (!target) return;
+            target.completed = !target.completed;
+            renderChecklist(items, savedRef);
+            await AbroadAuth.toggleChecklistInDB(key, target.completed);
+            AbroadAuth.showToast(
+              target.completed ? `✓ Marked "${target.title}" completed` : `Marked "${target.title}" pending`,
+              target.completed ? 'success' : 'normal'
+            );
+          });
+        });
+
+        updateSummary();
+      }
+
+      function renderSavedScholarships(list) {
+        const container = document.getElementById('dash-saved-cards-container');
+        const statEl = document.getElementById('dash-stat-saved');
+        const badgeEl = document.getElementById('dash-saved-badge');
+        if (!container || !Array.isArray(list)) return;
+
+        if (statEl) statEl.textContent = list.length;
+        if (badgeEl) badgeEl.textContent = list.length;
+        const savedBar = document.getElementById('dash-saved-bar');
+        if (savedBar) savedBar.style.width = `${Math.min(100, list.length * 25)}%`;
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: #F3F8FF; border-radius: 14px; border: 1px dashed #93C5FD;">
+              <p style="font-weight: 700; color: #071A35; margin-bottom: 0.5rem;">No saved scholarships yet in your database</p>
+              <a href="index.html#scholarships-directory" class="btn-dash-primary" style="display: inline-flex;">Explore & Save Scholarships →</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map(item => `
+          <div class="saved-quick-card">
+            <div class="saved-quick-header">
+              <div>
+                <span style="font-size: 1.5rem;">${item.flagEmoji || '🎓'}</span>
+                <span style="font-size: 0.75rem; font-weight: 700; color: #5A6E85; text-transform: uppercase;">${item.country}</span>
+              </div>
+              <span class="badge-verified">✓ Verified</span>
+            </div>
+            <h3 class="saved-quick-title">${item.title}</h3>
+            <p style="font-size: 0.8rem; color: #5A6E85; margin: 0;">${item.overview ? item.overview.slice(0, 115) + '...' : (item.monthlyStipend || '')}</p>
+            <div class="saved-quick-badges">
+              <span class="badge-fully-funded">★ ${item.fundingType || 'Fully Funded'}</span>
+              <span class="badge-degree">${(item.degrees || ['Graduate']).join(' & ')}</span>
+            </div>
+            <div class="saved-quick-actions">
+              <span style="font-size: 0.75rem; font-weight: 700; color: #D97706;">Deadline: ${item.deadline || 'TBA'}</span>
+              <div style="display:flex; gap:0.45rem; align-items:center;">
+                <button type="button" class="btn-dash-outline btn-remove-dash-saved" data-id="${item.id}" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;" title="Remove from saved">✕</button>
+                <a href="${item.officialUrl || 'index.html#scholarships-directory'}" target="_blank" rel="noopener noreferrer" class="btn-dash-primary" style="padding: 0.4rem 0.85rem; font-size: 0.775rem;">
+                  Apply Now →
+                </a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.btn-remove-dash-saved').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.id;
+            const res = await AbroadAuth.toggleSavedInDB(id);
+            if (res && Array.isArray(res.savedScholarshipIds)) {
+              localStorage.setItem('abroad_saved_scholarships', JSON.stringify(res.savedScholarshipIds));
+            }
+            const remaining = list.filter(s => s.id !== id);
+            renderSavedScholarships(remaining);
+            AbroadAuth.showToast('Removed from saved scholarships');
+          });
+        });
+      }
+
+      // 1. Try loading real SQLite database dashboard data for logged-in user
+      const dashData = await AbroadAuth.fetchDashboardData();
+      if (dashData && dashData.user) {
+        applyUserHeader(dashData.user);
+        renderSavedScholarships(dashData.savedScholarships);
+        renderChecklist(dashData.checklist, dashData.savedScholarships);
+      } else {
+        const currentUser = AbroadAuth.getCurrentUser();
+        if (currentUser) {
+          applyUserHeader(currentUser);
+        } else {
+          renderMilestones([], 0);
+          renderSavedScholarships([]);
+          const checklistContainer = document.getElementById('dash-checklist-container');
+          if (checklistContainer) {
+            checklistContainer.innerHTML = `
+              <div style="text-align: center; padding: 1.5rem; color: #5A6E85;">
+                Sign in to manage and save your personal admission document checklist.
+              </div>
+            `;
+          }
+          // Prompt user cleanly to sign in if not authenticated
+          const mainEl = document.getElementById('overview');
+          if (mainEl) {
+            const banner = document.createElement('div');
+            banner.className = 'auth-alert auth-alert-info';
+            banner.style.marginBottom = '1.5rem';
+            banner.innerHTML = `
+              <span class="auth-alert-icon">🔐</span>
+              <div>
+                <strong>Sign In Required</strong>
+                <div>Please <a href="login.html" style="font-weight:700; text-decoration:underline; color:#0866E8;">Sign In</a> or <a href="signup.html" style="font-weight:700; text-decoration:underline; color:#0866E8;">Create an Account</a> to view your saved scholarships and checklist.</div>
+              </div>
+            `;
+            mainEl.insertBefore(banner, mainEl.children[1]);
+          }
+        }
+
+        try {
+          const saved = JSON.parse(localStorage.getItem('abroad_saved_scholarships') || '[]');
+          if (saved && saved.length > 0) {
+            document.getElementById('dash-stat-saved').textContent = saved.length;
+            document.getElementById('dash-saved-badge').textContent = saved.length;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Logout action
+      const btnLogout = document.getElementById('dash-btn-logout');
+      if (btnLogout) {
+        btnLogout.addEventListener('click', () => {
+          AbroadAuth.logout();
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

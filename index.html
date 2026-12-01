@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abroad Scholarship - Find & Apply for Global Scholarships Worldwide 2026/2027</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover verified international scholarships, fully funded master's, PhD fellowships, and undergraduate tuition waivers across the UK, USA, Germany, Canada, Australia, and 120+ destinations.">
+  <meta name="keywords" content="abroad scholarship, study abroad scholarships, fully funded scholarships 2026, chevening, daad, fulbright, erasmus mundus, scholarships for international students">
+  <meta name="author" content="Abroad Scholarship">
+  <meta property="og:title" content="Abroad Scholarship - Global Study Abroad Scholarship Portal">
+  <meta property="og:description" content="Search over 5,400+ verified fully funded scholarships, university grants, and monthly living stipends worldwide.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & Auth Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=4.2">
+  <link rel="stylesheet" href="css/auth.css?v=4.2">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Header -->
+  <nav class="main-header" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" id="brand-logo-link" aria-label="Abroad Scholarship Homepage">
+        <div class="brand-icon-box">
+          <img src="assets/images/logo.svg" alt="Abroad Scholarship Logo" width="44" height="44">
+        </div>
+        <div class="brand-text-wrap">
+          <div class="brand-title"><span class="brand-word-dark">Abroad</span> <span class="brand-highlight">Scholarship</span></div>
+          <div class="brand-sub"><span class="brand-sub-dot"></span>GLOBAL STUDY PORTAL</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#scholarships-directory" class="nav-link" id="nav-explore">Explore Scholarships</a></li>
+        <li><a href="#destinations" class="nav-link" id="nav-destinations">Destinations</a></li>
+        <li><a href="#comparison-matrix" class="nav-link" id="nav-compare">Compare Top Grants</a></li>
+        <li><a href="#preparation-tools" class="nav-link" id="nav-tools">Student Tools</a></li>
+      </ul>
+
+      <!-- Action CTAs -->
+      <div class="nav-actions">
+        <button id="saved-drawer-toggle" class="btn-saved-counter" title="View Saved Scholarships" aria-label="Saved Scholarships">
+          <svg class="saved-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="btn-saved-label">Saved</span>
+          <span id="saved-count-badge" class="saved-count-badge">0</span>
+        </button>
+        <div id="nav-auth-container" class="nav-auth-container"></div>
+        <a href="#matcher" class="btn-nav-eligibility-outline" id="btn-nav-eligibility">
+          <span>Check Eligibility</span>
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Slide-Over Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true">
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-nav-header">
+        <div class="brand-logo" aria-label="Abroad Scholarship Homepage">
+          <div class="brand-icon-box" style="width: 38px; height: 38px;">
+            <img src="assets/images/logo.svg" alt="Abroad Scholarship Logo" width="38" height="38">
+          </div>
+          <div class="brand-text-wrap">
+            <div class="brand-title">Abroad <span class="brand-highlight">Scholarship</span></div>
+            <div class="brand-sub"><span class="brand-sub-dot"></span>Global Study Portal</div>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btn-close-mobile-nav" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="mobile-nav-body">
+        <ul class="mobile-nav-links">
+          <li><a href="#scholarships-directory" class="mobile-nav-link" id="mob-nav-explore"><span>🔍</span> Explore Scholarships</a></li>
+          <li><a href="#destinations" class="mobile-nav-link" id="mob-nav-destinations"><span>🌍</span> Destinations</a></li>
+          <li><a href="#comparison-matrix" class="mobile-nav-link" id="mob-nav-compare"><span>⚖️</span> Compare Top Grants</a></li>
+          <li><a href="#preparation-tools" class="mobile-nav-link" id="mob-nav-tools"><span>🧰</span> Student Tools</a></li>
+          <li><a href="#matcher" class="mobile-nav-link matcher-pill-mob" id="mob-nav-matcher"><span>⚡</span> Eligibility Matcher</a></li>
+        </ul>
+
+        <div class="mobile-nav-quick-settings">
+          <div class="mob-setting-row">
+            <span class="mob-setting-label">Display Currency</span>
+            <select id="mobile-currency-selector" class="currency-dropdown" aria-label="Select Currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="CAD">CAD (C$)</option>
+              <option value="AUD">AUD (A$)</option>
+              <option value="PKR">PKR (₨)</option>
+              <option value="INR">INR (₹)</option>
+            </select>
+          </div>
+          <div class="mob-setting-row">
+            <span class="mob-setting-label">Appearance</span>
+            <button id="mobile-theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark mode">
+              <span>🌙</span> Dark
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-auth-container" class="mobile-auth-section"></div>
+
+        <a href="#matcher" class="btn-cta-primary mobile-menu-cta" id="mob-btn-eligibility">
+          <span>Check Eligibility Now</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-wrapper">
+      <img src="assets/images/hero-banner.jpg?v=3.2" alt="Abroad Scholarship Global Network" class="hero-bg-image">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-status-pill" id="hero-status-pill">
+        <span class="hero-pill-dot"></span>
+        <span id="hero-pill-text">Official 2026/2027 Global Scholarship Portal • 120+ Countries</span>
+      </div>
+
+      <h1 class="hero-headline" id="hero-headline" aria-label="Empower Your Global Future With Abroad Scholarship">
+        <span class="hero-headline-ghost" aria-hidden="true">
+          Empower Your Global Future With<br>
+          <span class="hero-brand-words">
+            <span class="hero-word-abroad">Abroad</span> <span class="hero-word-scholar">Scholar</span><span class="hero-word-ship">ship</span>
+          </span>
+        </span>
+        <span class="hero-headline-live" id="hero-typed-text"><span class="hero-type-cursor" aria-hidden="true"></span></span>
+      </h1>
+
+      <p class="hero-subheadline">
+        Find verified government funding, university tuition grants, and monthly living stipends across 120+ premier study abroad destinations.
+      </p>
+
+      <div class="hero-clear-spacer" aria-hidden="true"></div>
+
+      <!-- Smart Search Box -->
+      <div class="hero-search-card" id="hero-search-widget">
+        <div class="search-fields-grid">
+          
+          <!-- Field 1: Keyword -->
+          <div class="search-field-item">
+            <div class="field-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="field-content-wrap">
+              <label class="field-label" for="hero-search-keyword">WHAT DO YOU WANT TO STUDY?</label>
+              <input type="text" id="hero-search-keyword" class="field-input" placeholder="e.g. Computer Science">
+            </div>
+          </div>
+
+          <!-- Field 2: Target Destination -->
+          <div class="search-field-item">
+            <div class="field-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                <path d="M2 12h20"/>
+              </svg>
+            </div>
+            <div class="field-content-wrap">
+              <label class="field-label" for="hero-search-destination">WHERE TO STUDY?</label>
+              <select id="hero-search-destination" class="field-select">
+                <option value="All">All Destinations</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Germany">Germany</option>
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="European Union">European Union</option>
+                <option value="Japan">Japan</option>
+                <option value="South Korea">South Korea</option>
+                <option value="Switzerland">Switzerland</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Turkey">Turkey</option>
+                <option value="China">China</option>
+                <option value="Italy">Italy</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Hungary">Hungary</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 3: Degree Level -->
+          <div class="search-field-item">
+            <div class="field-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="field-content-wrap">
+              <label class="field-label" for="hero-search-degree">DEGREE LEVEL</label>
+              <select id="hero-search-degree" class="field-select">
+                <option value="All">All Degrees</option>
+                <option value="Master">Master's Degree</option>
+                <option value="PhD">PhD / Doctorate</option>
+                <option value="Bachelor">Bachelor's Degree</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Field 4: Funding Coverage -->
+          <div class="search-field-item">
+            <div class="field-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+                <circle cx="12" cy="14" r="2"/>
+              </svg>
+            </div>
+            <div class="field-content-wrap">
+              <label class="field-label" for="hero-search-funding">FUNDING TYPE</label>
+              <select id="hero-search-funding" class="field-select">
+                <option value="All">All Funding</option>
+                <option value="Fully Funded">Fully Funded</option>
+                <option value="Partial Funded">Partial Funded</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="btn-hero-search" class="btn-search-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Find Scholarships</span>
+          </button>
+        </div>
+
+        <!-- Trending Quick Filters -->
+        <div class="trending-chips-wrap">
+          <div class="trending-chips-row">
+            <span class="trending-title">🔥 Trending:</span>
+            <button class="quick-chip" data-type="query" data-query="Chevening">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="ukClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#ukClip)"><path fill="#012169" d="M0 0h32v32H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 32 32M32 0 0 32"/><path stroke="#C8102E" stroke-width="2.5" d="m0 0 32 32M32 0 0 32"/><path stroke="#fff" stroke-width="6.5" d="M16 0v32M0 16h32"/><path stroke="#C8102E" stroke-width="4" d="M16 0v32M0 16h32"/></g></svg>
+              <span class="chip-country-code">GB</span> Chevening UK
+            </button>
+            <button class="quick-chip" data-type="query" data-query="DAAD">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="deClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#deClip)"><path fill="#000" d="M0 0h32v10.67H0z"/><path fill="#D00" d="M0 10.67h32v10.67H0z"/><path fill="#FFCE00" d="M0 21.33h32V32H0z"/></g></svg>
+              <span class="chip-country-code">DE</span> DAAD Germany
+            </button>
+            <button class="quick-chip" data-type="query" data-query="Fulbright">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="usClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#usClip)"><path fill="#b22234" d="M0 0h32v32H0z"/><path stroke="#fff" stroke-width="2.46" d="M0 3.7h32M0 8.6h32M0 13.5h32M0 18.5h32M0 23.4h32M0 28.3h32"/><path fill="#3c3b6e" d="M0 0h16v16H0z"/></g></svg>
+              <span class="chip-country-code">US</span> Fulbright USA
+            </button>
+            <button class="quick-chip" data-type="query" data-query="Erasmus Mundus">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="euClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#euClip)"><circle cx="16" cy="16" r="16" fill="#003399"/><circle cx="16" cy="7" r="1.5" fill="#ffcc00"/><circle cx="16" cy="25" r="1.5" fill="#ffcc00"/><circle cx="7" cy="16" r="1.5" fill="#ffcc00"/><circle cx="25" cy="16" r="1.5" fill="#ffcc00"/><circle cx="9.6" cy="9.6" r="1.5" fill="#ffcc00"/><circle cx="22.4" cy="22.4" r="1.5" fill="#ffcc00"/><circle cx="9.6" cy="22.4" r="1.5" fill="#ffcc00"/><circle cx="22.4" cy="9.6" r="1.5" fill="#ffcc00"/></g></svg>
+              <span class="chip-country-code">EU</span> Erasmus Mundus
+            </button>
+            <button class="quick-chip" data-type="query" data-query="Vanier">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="caClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#caClip)"><path fill="#d52b1e" d="M0 0h32v32H0z"/><path fill="#fff" d="M8 0h16v32H8z"/><path fill="#d52b1e" d="m16 8 1.5 4.5 3.5-.5-2.5 3 2.5 4-4.5-1.5-.5 3.5-.5-3.5-4.5 1.5 2.5-4-2.5-3 3.5.5z"/></g></svg>
+              <span class="chip-country-code">CA</span> Vanier Canada
+            </button>
+            <button class="quick-chip" data-type="query" data-query="MEXT">
+              <svg class="chip-flag-svg" width="18" height="18" viewBox="0 0 32 32"><clipPath id="jpClip"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#jpClip)"><path fill="#ffffff" d="M0 0h32v32H0z"/><circle cx="16" cy="16" r="7.5" fill="#bc002d"/></g></svg>
+              <span class="chip-country-code">JP</span> MEXT Japan
+            </button>
+          </div>
+          <div class="trending-chips-sub">
+            <button class="quick-chip chip-no-ielts" data-type="no-ielts" data-query="no-ielts">
+              ✨ No IELTS Required
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organic Curved White Wave Divider -->
+    <div class="hero-bottom-wave-wrap">
+      <svg class="hero-wave-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path class="hero-wave-glow" d="M0,82 C340,15 580,68 720,68 C860,68 1100,15 1440,82" stroke="rgba(56, 189, 248, 0.45)" stroke-width="3.5" fill="none"/>
+        <path class="hero-wave-fill" d="M0,84 C340,17 580,70 720,70 C860,70 1100,17 1440,84 L1440,120 L0,120 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Platform Trust & Core Features Bar (4 Feature Badges) -->
+  <section class="trust-features-section" id="trust-features">
+    <div class="container">
+      <div class="features-grid">
+        
+        <!-- Feature 1 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-badge badge-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+            </svg>
+          </div>
+          <div class="feature-content-wrap">
+            <h3 class="feature-heading">Verified Scholarships</h3>
+            <p class="feature-subheading">100% authentic and up-to-date information</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-badge badge-teal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              <path d="M2 12h20"/>
+            </svg>
+          </div>
+          <div class="feature-content-wrap">
+            <h3 class="feature-heading">Top Destinations</h3>
+            <p class="feature-subheading">Study in 120+ premier countries worldwide</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-badge badge-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="feature-content-wrap">
+            <h3 class="feature-heading">Wide Range of Programs</h3>
+            <p class="feature-subheading">Undergraduate, Graduate, PhD and more</p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card-item">
+          <div class="feature-icon-badge badge-orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="feature-content-wrap">
+            <h3 class="feature-heading">Expert Guidance</h3>
+            <p class="feature-subheading">Get support at every step of your journey</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Scholarship Matcher Section -->
+  <section class="matcher-section" id="matcher">
+    <div class="container">
+      <div class="matcher-card">
+        <div class="matcher-header">
+          <div>
+            <span class="matcher-badge">⚡ Instant Profile Evaluation</span>
+            <h2 class="matcher-headline">Find Your Perfect Scholarship Match in 30 Seconds</h2>
+            <p class="matcher-sub">
+              Enter your current nationality, academic credentials, and study goals to instantly calculate which high-value scholarships you are eligible to win.
+            </p>
+          </div>
+        </div>
+
+        <div class="matcher-grid">
+          <!-- Nationality -->
+          <div class="matcher-input-wrap">
+            <label class="matcher-label" for="matcher-nationality">Your Citizenship</label>
+            <select id="matcher-nationality" class="matcher-select">
+              <option value="Pakistan">Pakistan</option>
+              <option value="India">India</option>
+              <option value="Nigeria">Nigeria</option>
+              <option value="Bangladesh">Bangladesh</option>
+              <option value="Ghana">Ghana</option>
+              <option value="Kenya">Kenya</option>
+              <option value="Philippines">Philippines</option>
+              <option value="Egypt">Egypt</option>
+              <option value="Indonesia">Indonesia</option>
+              <option value="International (Developing Country)">All Developing Nations</option>
+              <option value="Worldwide">Worldwide / Any Country</option>
+            </select>
+          </div>
+
+          <!-- Target Degree -->
+          <div class="matcher-input-wrap">
+            <label class="matcher-label" for="matcher-degree">Target Degree</label>
+            <select id="matcher-degree" class="matcher-select">
+              <option value="Master">Master's Degree</option>
+              <option value="PhD">PhD / Doctoral</option>
+              <option value="Bachelor">Bachelor's Degree</option>
+              <option value="All">All Degrees</option>
+            </select>
+          </div>
+
+          <!-- Academic Standing / GPA -->
+          <div class="matcher-input-wrap">
+            <label class="matcher-label" for="matcher-gpa">Academic GPA / Score</label>
+            <select id="matcher-gpa" class="matcher-select">
+              <option value="high">3.5 - 4.0 / 80%+ (High Distinction)</option>
+              <option value="mid">3.0 - 3.4 / 70 - 79% (First / Upper Second)</option>
+              <option value="standard">2.5 - 2.9 / 60 - 69% (Second Class)</option>
+            </select>
+          </div>
+
+          <!-- English Proficiency -->
+          <div class="matcher-input-wrap">
+            <label class="matcher-label" for="matcher-english">English Status</label>
+            <select id="matcher-english" class="matcher-select">
+              <option value="IELTS_Ready">IELTS / TOEFL Ready (6.5+)</option>
+              <option value="NoIELTS">No IELTS / English Medium Waiver</option>
+              <option value="Planning">Planning to take test soon</option>
+            </select>
+          </div>
+
+          <!-- Calculate Match Button -->
+          <div class="matcher-action-wrap">
+            <button id="btn-calculate-match" class="btn-calculate-match">
+              <span>✨</span>
+              <span>Calculate Match</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Results Container -->
+        <div id="matcher-result-box" class="matcher-result-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Study Destinations Section -->
+  <section class="destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-head-wrap">
+        <div>
+          <span class="section-tag">Popular Countries</span>
+          <h2 class="section-heading">Top Study Abroad Destinations</h2>
+          <p class="section-subtitle">Explore verified government scholarships, average living costs, and post-study work rights.</p>
+        </div>
+      </div>
+
+      <div class="destinations-grid" id="destinations-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Scholarship Directory & Explorer -->
+  <section class="directory-section" id="scholarships-directory">
+    <div class="container">
+      
+      <div class="section-head-wrap" style="margin-bottom: 1.25rem;">
+        <div>
+          <span class="section-tag">Live Ministry Database</span>
+          <h2 class="section-heading">Explore International Scholarships</h2>
+          <p class="section-subtitle">Official government-announced scholarships, verified intake cycles, and real-time application status.</p>
+        </div>
+      </div>
+
+      <!-- Official REST API Live Status Header Bar -->
+      <div class="api-status-bar" id="api-status-bar">
+        <div class="api-status-left">
+          <span class="api-live-pill">
+            <span class="api-pulse-dot"></span>
+            <span>OFFICIAL API v2.4 • LIVE FEEDS</span>
+          </span>
+          <div class="api-meta-info">
+            <span>Authoritative Source: <strong>Global Ministry & Government Portals</strong></span>
+            <span>•</span>
+            <span>Synced: <strong id="api-sync-timestamp">Just now</strong></span>
+          </div>
+        </div>
+        <div class="api-status-right">
+          <button id="btn-sync-api" class="btn-sync-api" title="Re-fetch and synchronize with official feeds">
+            <span class="sync-icon">🔄</span>
+            <span>Sync Live Feeds</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Filter Trigger Bar (Visible on mobile/tablet <= 1024px) -->
+      <div class="mobile-filter-bar">
+        <button id="btn-toggle-mobile-filters" class="btn-mobile-filter-open" aria-label="Open filter options">
+          <span class="icon">⚙️</span>
+          <span>Filter Grants</span>
+          <span id="mobile-filter-count-badge" class="filter-count-badge">0</span>
+        </button>
+        <span class="mobile-filter-summary" id="mobile-filter-summary">All Scholarships (38)</span>
+      </div>
+
+      <!-- Backdrop for mobile filter drawer -->
+      <div class="filters-backdrop" id="filters-backdrop" aria-hidden="true"></div>
+
+      <div class="directory-layout">
+        
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" id="filters-sidebar">
+          <div class="filters-header">
+            <div class="filters-title">
+              <span>⚙️</span>
+              <span>Filter Grants</span>
+            </div>
+            <div class="filters-header-actions">
+              <button id="btn-reset-filters" class="btn-reset-filters">Reset All</button>
+              <button id="btn-close-mobile-filters" class="btn-close-modal mobile-filter-close" aria-label="Close filters">✕</button>
+            </div>
+          </div>
+
+          <!-- Application Status & Expiry Control -->
+          <div class="hide-expired-toggle-wrap">
+            <div class="hide-expired-label-text">
+              <span>Hide Expired Grants</span>
+              <span class="hide-expired-subtext">Show active & upcoming only</span>
+            </div>
+            <label class="toggle-switch" for="toggle-hide-expired">
+              <input type="checkbox" id="toggle-hide-expired" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Keyword Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Search Keywords</div>
+            <input type="text" id="filter-keyword-input" class="gpa-input" placeholder="Program, Ministry, or University..." style="padding: 0.5rem 0.75rem; font-size: 0.85rem;">
+          </div>
+
+          <!-- Study Destination Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Study Destination</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="United Kingdom">
+                <span>🇬🇧 United Kingdom</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Germany">
+                <span>🇩🇪 Germany</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="United States">
+                <span>🇺🇸 United States</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Canada">
+                <span>🇨🇦 Canada</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Australia">
+                <span>🇦🇺 Australia</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="European Union">
+                <span>🇪🇺 European Union</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Japan">
+                <span>🇯🇵 Japan</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="South Korea">
+                <span>🇰🇷 South Korea</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Switzerland">
+                <span>🇨🇭 Switzerland</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Sweden">
+                <span>🇸🇪 Sweden</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="France">
+                <span>🇫🇷 France</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Italy">
+                <span>🇮🇹 Italy</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Singapore">
+                <span>🇸🇬 Singapore</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Turkey">
+                <span>🇹🇷 Turkey</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="China">
+                <span>🇨🇳 China</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Ireland">
+                <span>🇮🇪 Ireland</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Netherlands">
+                <span>🇳🇱 Netherlands</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Hungary">
+                <span>🇭🇺 Hungary</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="New Zealand">
+                <span>🇳🇿 New Zealand</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="Qatar">
+                <span>🇶🇦 Qatar</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="country-filter" value="United Arab Emirates">
+                <span>🇦🇪 United Arab Emirates</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Degree Level Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Degree Level</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="degree-filter" value="Master">
+                <span>Master's Degree</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="degree-filter" value="PhD">
+                <span>PhD / Doctorate</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="degree-filter" value="Bachelor">
+                <span>Bachelor's / Undergraduate</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="degree-filter" value="Postdoc">
+                <span>Postdoctoral & Fellowships</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Funding Type Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Coverage Status</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="funding-filter" value="Fully Funded">
+                <span>Fully Funded (100% Aid)</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="funding-filter" value="Partial Funded">
+                <span>Partial / Tuition Only</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Field of Study Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Field of Study</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Computer Science & AI">
+                <span>Computer Science & AI</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Engineering & Tech">
+                <span>Engineering & Tech</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Business & Finance">
+                <span>Business & Finance</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Medicine & Health">
+                <span>Medicine & Health</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Social Sciences & Policy">
+                <span>Social Sciences & Policy</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="field-filter" value="Natural Sciences">
+                <span>Natural Sciences</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Special Criteria Filters -->
+          <div class="filter-group">
+            <div class="filter-group-title">Special Criteria</div>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" id="filter-no-ielts">
+                <span>✨ No IELTS / Waiver Accepted</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" id="filter-closing-soon">
+                <span>⏰ Closing Soon (< 45 Days)</span>
+              </label>
+            </div>
+          </div>
+          <!-- Mobile Apply Button (Visible only on mobile/tablet) -->
+          <div class="mobile-filter-apply-wrap">
+            <button id="btn-apply-mobile-filters" class="btn-cta-primary" style="width: 100%;">
+              <span>Apply Filters & View Results</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Results Content Area -->
+        <main class="directory-results-wrap">
+          
+          <!-- Live Status Filter Tabs -->
+          <div class="status-filter-tabs" id="status-filter-tabs">
+            <button class="status-tab-btn active" data-status="all">
+              <span>All Opportunities</span>
+              <span class="tab-count" id="count-status-all">38</span>
+            </button>
+            <button class="status-tab-btn" data-status="active">
+              <span>🟢 Open & Active</span>
+              <span class="tab-count" id="count-status-active">19</span>
+            </button>
+            <button class="status-tab-btn" data-status="closing-soon">
+              <span>⏰ Closing Soon</span>
+              <span class="tab-count" id="count-status-closing">4</span>
+            </button>
+            <button class="status-tab-btn" data-status="upcoming">
+              <span>📅 Upcoming Cycle</span>
+              <span class="tab-count" id="count-status-upcoming">2</span>
+            </button>
+            <button class="status-tab-btn" data-status="expired">
+              <span>🔴 Expired / Closed</span>
+              <span class="tab-count" id="count-status-expired">15</span>
+            </button>
+          </div>
+
+          <!-- Results Top Bar -->
+          <div class="results-topbar">
+            <div class="results-count-wrap" id="results-count">
+              Showing <strong>38</strong> of <strong>38</strong> scholarships
+            </div>
+
+            <div class="results-controls">
+              <!-- Quick Active Only Toggle -->
+              <label class="filter-checkbox-label" style="margin: 0; font-weight: 600; font-size: 0.8rem; cursor: pointer;" title="Toggle to show or hide expired scholarships">
+                <input type="checkbox" id="quick-toggle-active-only" checked>
+                <span>Hide Expired</span>
+              </label>
+
+              <!-- Sort Dropdown -->
+              <div class="sort-wrap">
+                <label for="sort-select">Sort by:</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="deadline-asc">Deadline (Soonest First)</option>
+                  <option value="value-desc">Highest Annual Funding</option>
+                  <option value="acceptance-desc">Acceptance Rate (Highest)</option>
+                  <option value="title-asc">Scholarship Name (A-Z)</option>
+                </select>
+              </div>
+
+              <!-- View Mode Toggle -->
+              <div class="view-mode-toggle">
+                <button id="btn-view-grid" class="btn-view-mode active" title="Grid View" aria-label="Grid View">⊞</button>
+                <button id="btn-view-list" class="btn-view-mode" title="List View" aria-label="List View">☰</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Pills Bar -->
+          <div class="active-filters-bar" id="active-filters-bar"></div>
+
+          <!-- Scholarships Cards List -->
+          <div class="scholarships-container" id="scholarships-list">
+            <!-- Cards rendered dynamically by app.js -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-results-box" id="empty-results-box">
+            <div class="empty-icon">🔎</div>
+            <h3 class="empty-title">No scholarships match your filters</h3>
+            <p class="empty-sub">Try unchecking some filters, clearing your search keywords, or selecting "All Destinations" to view more funding opportunities.</p>
+            <button class="btn-cta-primary" onclick="resetAllFilters()">Reset All Filters</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-Side Comparison Matrix Section -->
+  <section class="comparison-section" id="comparison-matrix">
+    <div class="container">
+      <div class="section-head-wrap">
+        <div>
+          <span class="section-tag">Direct Comparison</span>
+          <h2 class="section-heading">Top Global Fully Funded Scholarships Comparison</h2>
+          <p class="section-subtitle">Compare monthly stipends, language tests, and work requirements side-by-side.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll-hint-wrap">
+        <span class="table-scroll-hint">👉 Swipe horizontally to compare all requirements</span>
+      </div>
+      <div class="table-responsive-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Scholarship & Sponsor</th>
+              <th>Host Country</th>
+              <th>Tuition & Total Value</th>
+              <th>Monthly Living Stipend</th>
+              <th>English Test Rule</th>
+              <th>Work Experience</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-table-body">
+            <!-- Rendered dynamically by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Preparation Tools Section (Readiness Checklist & GPA Converter) -->
+  <section class="tools-section" id="preparation-tools">
+    <div class="container">
+      <div class="section-head-wrap">
+        <div>
+          <span class="section-tag">Interactive Tools</span>
+          <h2 class="section-heading">Scholarship Application Readiness Suite</h2>
+          <p class="section-subtitle">Track your required admission documents and convert your GPA to international grading scales.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        
+        <!-- Tool 1: Interactive Document Checklist -->
+        <div class="tool-card">
+          <div class="tool-header">
+            <div class="tool-icon-box">📋</div>
+            <div>
+              <h3 class="tool-title">Document Readiness Checklist</h3>
+              <p class="tool-sub">Check off your prepared documents to verify application readiness.</p>
+            </div>
+          </div>
+
+          <div class="checklist-progress-bar-wrap">
+            <div class="progress-info-row">
+              <span>Readiness Score</span>
+              <span id="checklist-progress-text">0% Complete (0/7)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="checklist-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="doc-checklist-items">
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Valid International Passport</div>
+                <div class="doc-item-hint">Minimum 6 months validity remaining</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Official Academic Transcripts & Degrees</div>
+                <div class="doc-item-hint">Attested / Notarized copies with English translation</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Statement of Purpose / Personal Statement</div>
+                <div class="doc-item-hint">Targeted 500-1000 word academic motivation essay</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Two Letters of Recommendation (LOR)</div>
+                <div class="doc-item-hint">From university professors or senior employers</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Standardized Academic CV / Resume</div>
+                <div class="doc-item-hint">Europass format for Europe or 2-page US graduate style</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">English Language Certificate or Medium Letter</div>
+                <div class="doc-item-hint">IELTS / TOEFL or University English Proficiency Certificate</div>
+              </div>
+            </label>
+            <label class="doc-check-item">
+              <input type="checkbox" class="doc-check-input">
+              <div>
+                <div class="doc-item-title">Research Proposal (For Master Research / PhD)</div>
+                <div class="doc-item-hint">Outline with methodology and literature references</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tool 2: GPA & German Bavarian Formula Calculator -->
+        <div class="tool-card">
+          <div class="tool-header">
+            <div class="tool-icon-box">🧮</div>
+            <div>
+              <h3 class="tool-title">Global GPA & German Grade Converter</h3>
+              <p class="tool-sub">Convert your domestic GPA or percentage to the German Bavarian scale (1.0 - 4.0).</p>
+            </div>
+          </div>
+
+          <div class="gpa-form-group">
+            <div class="gpa-input-row">
+              <label class="gpa-label" for="gpa-user-val">Your Earned GPA or Percentage</label>
+              <input type="number" id="gpa-user-val" class="gpa-input" placeholder="e.g. 3.4" step="0.01">
+            </div>
+
+            <div class="gpa-input-row">
+              <label class="gpa-label" for="gpa-max-scale">Maximum Possible GPA on Your Scale</label>
+              <input type="number" id="gpa-max-scale" class="gpa-input" value="4.0" step="0.1">
+            </div>
+
+            <div class="gpa-input-row">
+              <label class="gpa-label" for="gpa-min-pass">Minimum Passing Grade</label>
+              <input type="number" id="gpa-min-pass" class="gpa-input" value="2.0" step="0.1">
+            </div>
+
+            <button id="btn-convert-gpa" class="btn-convert-gpa">Calculate German & US Equivalent</button>
+
+            <!-- Conversion Result Display -->
+            <div class="gpa-result-display" id="gpa-result-display" style="display: none;">
+              <div>
+                <div class="gpa-res-val" id="gpa-val-german">1.60</div>
+                <div class="gpa-res-label">German Bavarian Grade (1.0 Best)</div>
+              </div>
+              <div>
+                <div class="gpa-res-val" id="gpa-val-us">3.40 / 4.0</div>
+                <div class="gpa-res-label">Estimated US Scale</div>
+              </div>
+              <div>
+                <div class="gpa-res-val" id="gpa-val-uk">Upper 2:1</div>
+                <div class="gpa-res-label">UK Classification</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Portal Guarantees & Verification Standards -->
+  <section class="testimonials-section" id="portal-standards">
+    <div class="container">
+      <div class="section-head-wrap">
+        <div>
+          <span class="section-tag">Official Standards</span>
+          <h2 class="section-heading">Built on Verified Global Scholarship Data</h2>
+          <p class="section-subtitle">Direct access to official ministry announcements, university grants, and transparent eligibility criteria.</p>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars-row">🏛️ Official Sources</div>
+          <p class="testimonial-quote">
+            Every scholarship entry links directly to official government ministries, bilateral commissions, and host university portals—never unverified third-party blogs.
+          </p>
+          <div class="testimonial-author-wrap">
+            <div class="author-avatar">01</div>
+            <div class="author-info">
+              <span class="author-name">Direct Application Links</span>
+              <span class="author-award">100% Free Portal Access</span>
+              <span class="author-uni">Zero agency or processing fees</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">⏰ Live Deadlines</div>
+          <p class="testimonial-quote">
+            Real-time intake status tracking separates active calls, closing-soon deadlines, upcoming announcements, and closed archives automatically.
+          </p>
+          <div class="testimonial-author-wrap">
+            <div class="author-avatar">02</div>
+            <div class="author-info">
+              <span class="author-name">Cycle & Expiry Verification</span>
+              <span class="author-award">2026 / 2027 Intake Ready</span>
+              <span class="author-uni">Updated official closing dates</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars-row">🔐 Synced Workspace</div>
+          <p class="testimonial-quote">
+            Sign in with your account or Google to bookmark target scholarships, monitor document readiness, and access your personal portal dashboard anytime.
+          </p>
+          <div class="testimonial-author-wrap">
+            <div class="author-avatar">03</div>
+            <div class="author-info">
+              <span class="author-name">Personal Student Dashboard</span>
+              <span class="author-award">Database-Backed Persistence</span>
+              <span class="author-uni">Saved grants & document checklist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Guides & Editorial Advice -->
+  <section class="guides-section" id="application-guides">
+    <div class="container">
+      <div class="section-head-wrap">
+        <div>
+          <span class="section-tag">Essential Advice</span>
+          <h2 class="section-heading">Study Abroad Application Guides</h2>
+          <p class="section-subtitle">Expert advice and actionable guides written by international scholarship winners.</p>
+        </div>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide-card">
+          <span class="guide-tag">Essay Guide</span>
+          <h3 class="guide-title">How to Write a Winning Statement of Purpose (SOP)</h3>
+          <p class="guide-excerpt">
+            Master the 5 core paragraphs every selection committee looks for, how to clearly articulate academic motivation, and how to avoid common clichés.
+          </p>
+          <a href="#scholarships-directory" class="guide-read-link">Read Practical SOP Guide →</a>
+        </article>
+
+        <article class="guide-card">
+          <span class="guide-tag">Language Waiver</span>
+          <h3 class="guide-title">Top 15 Countries Where You Can Study Free Without IELTS</h3>
+          <p class="guide-excerpt">
+            Discover destinations including Germany, France, Italy, Hungary, and China that accept English Proficiency Certificates (MOI) in place of IELTS tests.
+          </p>
+          <a href="#scholarships-directory" class="guide-read-link">Explore No-IELTS Grants →</a>
+        </article>
+
+        <article class="guide-card">
+          <span class="guide-tag">Supervisor Outreach</span>
+          <h3 class="guide-title">Cold Emailing Foreign Professors for Full Research Funding</h3>
+          <p class="guide-excerpt">
+            Get high-response email templates, how to analyze lab publications, and how to secure supervisor provisional acceptance letters for Master & PhD degrees.
+          </p>
+          <a href="#scholarships-directory" class="guide-read-link">View Email Templates →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-head-wrap" style="text-align: center; justify-content: center;">
+        <div style="text-align: center;">
+          <span class="section-tag">Common Inquiries</span>
+          <h2 class="section-heading">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Everything you need to know about international scholarship applications.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        
+        <div class="faq-item open">
+          <button class="faq-question-btn">
+            <span>What is the difference between Fully Funded and Partial Scholarships?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            A <strong>Fully Funded scholarship</strong> covers 100% of your university tuition fees, provides a recurring monthly living stipend (e.g. £1,400/month or €934/month), includes international round-trip airfare, and provides mandatory health insurance. A <strong>Partial scholarship</strong> usually waives 20% to 50% of tuition fees only, requiring students to self-fund their living and accommodation expenses.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question-btn">
+            <span>Can I apply for scholarships without taking the IELTS exam?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Many prestigious scholarships (including several programs in Germany, Hungary, China, South Korea, and Italy) accept an <strong>English Proficiency Certificate (Medium of Instruction)</strong> from your previous university confirming your degree was taught entirely in English. You can use our "No IELTS Required" filter to view eligible opportunities.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question-btn">
+            <span>When should I start preparing my scholarship applications?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Most prestigious government awards (like Chevening, Fulbright, DAAD, and Erasmus Mundus) open applications <strong>8 to 12 months before the academic intake</strong>. For Autumn 2026 / 2027 enrollment, applications typically open between August and November of the preceding year. We recommend preparing your transcripts, SOP, and recommendation letters at least 3 months in advance.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question-btn">
+            <span>Is there an age limit to apply for master's or PhD abroad scholarships?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Many government awards like Chevening (UK), Fulbright (USA), and Erasmus Mundus (EU) have <strong>no age limit whatsoever</strong> as long as you meet the academic requirements. Some bilateral programs (like MEXT Japan or Türkiye Bursları) set specific guidelines (e.g. under 35 for Master's, under 40 for PhD).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question-btn">
+            <span>Does Abroad Scholarships charge any fee for application access?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <strong>No, absolutely not.</strong> Abroad Scholarships is 100% free for international students worldwide. All scholarship listings direct you to official government and university portals. Beware of unauthorized agents asking for fees on behalf of legitimate scholarship programs.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        
+        <!-- Brand Info -->
+        <div>
+          <a href="#hero" class="brand-logo" aria-label="Abroad Scholarship Homepage">
+            <div class="brand-icon-box" style="width: 40px; height: 40px;">
+              <img src="assets/images/logo.svg" alt="Abroad Scholarship Logo" width="40" height="40">
+            </div>
+            <div class="brand-text-wrap">
+              <div class="brand-title" style="color: #ffffff;">Abroad <span class="brand-highlight">Scholarship</span></div>
+              <div class="brand-sub" style="color: #94a3b8;"><span class="brand-sub-dot"></span>Global Opportunities</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Abroad Scholarship is an independent global discovery platform empowering international students to discover, compare, and secure verified study abroad funding worldwide.
+          </p>
+          <!-- Social Media Icons (White or Sky Blue, Golden Yellow hover) -->
+          <div class="footer-social-row">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Twitter / X" aria-label="Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="LinkedIn" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Facebook" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Telegram" aria-label="Telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.693c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-col-title">Study Destinations</h4>
+          <ul class="footer-links-list">
+            <li><a href="#scholarships-directory" onclick="filterByDestination('United Kingdom')">Scholarships in UK</a></li>
+            <li><a href="#scholarships-directory" onclick="filterByDestination('Germany')">Scholarships in Germany</a></li>
+            <li><a href="#scholarships-directory" onclick="filterByDestination('United States')">Scholarships in USA</a></li>
+            <li><a href="#scholarships-directory" onclick="filterByDestination('Canada')">Scholarships in Canada</a></li>
+            <li><a href="#scholarships-directory" onclick="filterByDestination('Australia')">Scholarships in Australia</a></li>
+            <li><a href="#scholarships-directory" onclick="filterByDestination('European Union')">Erasmus Mundus (EU)</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="footer-col-title">Student Resources</h4>
+          <ul class="footer-links-list">
+            <li><a href="login.html">Student Sign In</a></li>
+            <li><a href="signup.html">Create Student Account</a></li>
+            <li><a href="#matcher">Eligibility Matcher</a></li>
+            <li><a href="#comparison-matrix">Scholarships Comparison</a></li>
+            <li><a href="#preparation-tools">Document Checklist</a></li>
+            <li><a href="#preparation-tools">German GPA Calculator</a></li>
+            <li><a href="#application-guides">Statement of Purpose Guide</a></li>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Alerts -->
+        <div>
+          <h4 class="footer-col-title">Scholarship Alerts</h4>
+          <p style="font-size: 0.85rem; margin-bottom: 0.85rem;">
+            Subscribe to get immediate email notifications when 2026/2027 fully funded scholarship application portals open.
+          </p>
+          <form id="newsletter-form" class="newsletter-box">
+            <div class="newsletter-input-group">
+              <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Your student email..." required>
+              <button type="submit" class="btn-newsletter-submit">Subscribe</button>
+            </div>
+            <span style="font-size: 0.75rem; color: #64748b;">🔒 Zero spam. Instant unsubscribe anytime.</span>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom-bar">
+        <div>
+          © 2026 Abroad Scholarships. All rights reserved.
+        </div>
+        <div>
+          Official information sourced directly from foreign ministries, bilateral commissions & partner universities.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scholarship Detail Modal Dialog -->
+  <div class="modal-backdrop" id="scholarship-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div>
+          <div class="modal-header-meta">
+            <span id="modal-flag" style="font-size: 1.4rem;">🇬🇧</span>
+            <span id="modal-country" style="font-weight: 700; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">United Kingdom</span>
+            <span>•</span>
+            <span id="modal-host" style="font-size: 0.85rem; color: var(--text-main); font-weight: 600;">Foreign & Commonwealth Office</span>
+          </div>
+          <h2 class="modal-title" id="modal-title">Scholarship Title</h2>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <span id="modal-coverage-badge" class="badge-coverage">Fully Funded</span>
+            <span id="modal-status-badge" class="status-badge-open">🟢 Open / Announced</span>
+            <span id="modal-deadline-tag" style="font-size: 0.775rem; font-weight: 700;">Deadline: Nov 3, 2026</span>
+          </div>
+
+          <!-- Official Announcement Metadata Box -->
+          <div class="modal-official-box" id="modal-official-box">
+            <div class="modal-official-row">
+              <div>
+                <span style="color: var(--text-muted); font-size: 0.775rem;">🏛️ Official Announcing Authority:</span><br>
+                <strong id="modal-official-ministry" style="font-size: 0.85rem; color: var(--color-brand);">Foreign, Commonwealth & Development Office (FCDO)</strong>
+              </div>
+              <div>
+                <span class="card-ref-badge" id="modal-official-notice">UK-FCDO-CHEV-2026/27</span>
+              </div>
+            </div>
+            <div class="modal-official-grid">
+              <div class="modal-official-stat">
+                <span class="modal-official-stat-label">Announced Date</span>
+                <span class="modal-official-stat-value" id="modal-official-ann-date">Aug 5, 2026</span>
+              </div>
+              <div class="modal-official-stat">
+                <span class="modal-official-stat-label">Academic Intake</span>
+                <span class="modal-official-stat-value" id="modal-official-academic-year">2026 / 2027</span>
+              </div>
+              <div class="modal-official-stat">
+                <span class="modal-official-stat-label">Degree Level</span>
+                <span class="modal-official-stat-value" id="modal-official-degrees">Master's</span>
+              </div>
+              <div class="modal-official-stat">
+                <span class="modal-official-stat-label">Official Status</span>
+                <span class="modal-official-stat-value" id="modal-official-status-indicator">🟢 Live Applications Open</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expired Notice Alert Banner (Shown dynamically when scholarship is expired) -->
+          <div class="modal-expired-alert" id="modal-expired-alert" style="display: none;">
+            <div class="modal-expired-alert-title">
+              <span>⚠️</span>
+              <span>Official Notice: Application Deadline Has Passed</span>
+            </div>
+            <div id="modal-expired-alert-message">
+              The application deadline for this academic cycle has expired. Direct your attention to the next official application cycle announcement.
+            </div>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btn-close-modal" onclick="closeScholarshipModal()" aria-label="Close details modal">✕</button>
+      </div>
+
+      <!-- Modal Tabs Nav -->
+      <nav class="modal-tabs-nav">
+        <button class="modal-tab-btn active" data-tab="overview">Overview & Benefits</button>
+        <button class="modal-tab-btn" data-tab="eligibility">Eligibility Criteria</button>
+        <button class="modal-tab-btn" data-tab="documents">Required Documents</button>
+        <button class="modal-tab-btn" data-tab="roadmap">How to Apply (Steps)</button>
+      </nav>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        
+        <!-- Tab 1: Overview & Benefits -->
+        <div class="modal-tab-pane active" id="tab-pane-overview">
+          <h3 class="modal-section-title"><span>📖</span> About This Scholarship</h3>
+          <p class="modal-overview-text" id="modal-overview-content"></p>
+
+          <h3 class="modal-section-title"><span>🎁</span> Financial Coverage & Award Benefits</h3>
+          <ul class="modal-benefits-list" id="modal-benefits-list"></ul>
+        </div>
+
+        <!-- Tab 2: Eligibility Criteria -->
+        <div class="modal-tab-pane" id="tab-pane-eligibility">
+          <h3 class="modal-section-title"><span>🎯</span> Who Can Apply?</h3>
+          <ul class="modal-eligibility-list" id="modal-eligibility-list"></ul>
+        </div>
+
+        <!-- Tab 3: Required Documents -->
+        <div class="modal-tab-pane" id="tab-pane-documents">
+          <h3 class="modal-section-title"><span>📄</span> Document Checklist for Submission</h3>
+          <ul class="modal-documents-list" id="modal-documents-list"></ul>
+        </div>
+
+        <!-- Tab 4: Application Roadmap -->
+        <div class="modal-tab-pane" id="tab-pane-roadmap">
+          <h3 class="modal-section-title"><span>🗺️</span> Step-by-Step Application Roadmap</h3>
+          <div class="steps-timeline" id="modal-steps-timeline"></div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button id="modal-btn-save" class="modal-btn-secondary">🤍 Save</button>
+          <button class="modal-btn-secondary" onclick="shareCurrentScholarship()">🔗 Share</button>
+          <button class="modal-btn-secondary" onclick="window.print()">🖨️ Print / PDF</button>
+        </div>
+        <a id="modal-btn-official-apply" href="#" target="_blank" rel="noopener noreferrer" class="modal-btn-apply">
+          <span id="modal-apply-btn-label">Apply on Official Portal</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Saved Scholarships Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="saved-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 class="drawer-title" id="drawer-title">
+          <span>📑</span> Saved Scholarships
+        </h3>
+        <button class="btn-close-modal" id="btn-close-drawer" aria-label="Close saved drawer">✕</button>
+      </div>
+      <div class="drawer-content" id="drawer-items-list">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Core Scripts -->
+  <script src="js/scholarships-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

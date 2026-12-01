@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: abroad-scholarship
+    runtime: python
+    buildCommand: ""
+    startCommand: python server.py --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_NAME
+        value: Abroad Scholarship
+      - key: BASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
